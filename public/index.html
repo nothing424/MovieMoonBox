@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoonBox &#x2014; Anime &middot; Manga &middot; Manhwa</title>
+  <meta name="description" content="Nonton Anime, Donghua, Dracin, Drakor dan Baca Manga, Manhwa di MoonBox.">
+  <link rel="icon" type="image/png" href="https://files.catbox.moe/vwr8lu.png">
+  <meta property="og:title" content="MoonBox">
+  <meta property="og:description" content="Nonton Anime, Donghua, Dracin, Drakor dan Baca Manga, Manhwa.">
+  <meta property="og:image" content="https://files.catbox.moe/vwr8lu.png">
+  <link rel="stylesheet" href="/css/main.css">
+  <style>
+    .nav-switcher{overflow-x:auto;scrollbar-width:none}
+    .nav-switcher::-webkit-scrollbar{display:none}
+    .logo-img{width:28px;height:28px;border-radius:6px;object-fit:cover;flex-shrink:0}
+    .nav-logo{display:flex;align-items:center;gap:8px}
+  </style>
+</head>
+<body>
+
+<!-- ═══ MAIN APP ═══ -->
+<div id="mainApp">
+  <nav id="mainNav">
+    <a class="nav-logo" href="#">
+      <img class="logo-img" src="https://files.catbox.moe/vwr8lu.png" alt="MoonBox" onerror="this.style.display='none'">
+      Moon<span>Box</span>
+    </a>
+
+    <div class="nav-switcher" id="navSwitcher">
+      <div class="nav-switcher-pill" id="switcherPill"></div>
+      <button class="nav-tab active" data-section="anime"   onclick="switchSection(this)"><i class="tab-icon">&#x1F3AC;</i><span class="tab-label">Anime</span></button>
+      <button class="nav-tab"        data-section="donghua" onclick="switchSection(this)"><i class="tab-icon">&#x1F409;</i><span class="tab-label">Donghua</span></button>
+      <button class="nav-tab"        data-section="dracin"  onclick="switchSection(this)"><i class="tab-icon">&#x1F1E8;&#x1F1F3;</i><span class="tab-label">Dracin</span></button>
+      <button class="nav-tab"        data-section="drakor"  onclick="switchSection(this)"><i class="tab-icon">&#x1F338;</i><span class="tab-label">Drakor</span></button>
+      <button class="nav-tab"        data-section="manga"   onclick="switchSection(this)"><i class="tab-icon">&#x1F4D6;</i><span class="tab-label">Manga</span></button>
+      <button class="nav-tab"        data-section="manhwa"  onclick="switchSection(this)"><i class="tab-icon">&#x1F4DA;</i><span class="tab-label">Manhwa</span></button>
+    </div>
+
+    <div class="nav-right">
+      <div class="nav-search-wrap">
+        <div class="nav-search">
+          <span>&#x1F50D;</span>
+          <input type="search" placeholder="Cari di MoonBox..." oninput="onSearchInput(event)" autocomplete="off">
+        </div>
+        <div class="search-results-drop" id="searchDrop"></div>
+      </div>
+      <div class="theme-toggle-wrap">
+        <span class="theme-label" id="themeLabel">&#x1F319;</span>
+        <div class="theme-toggle" onclick="toggleTheme()" title="Ganti tema"></div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ══ ANIME ══ -->
+    <div class="section active" id="sec-anime">
+      <div class="hero" onclick="openPlayer('Demon Slayer: Kimetsu no Yaiba')">
+        <div class="hero-bg" style="background:linear-gradient(135deg,#0d0521,#1a0a35 35%,#0d1f3c 70%,#051a2e)">
+          <div style="position:absolute;top:50%;right:10%;transform:translateY(-50%);font-size:9rem;opacity:.18;filter:blur(1px)">&#x2694;&#xFE0F;</div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-badge">&#x26A1; TRENDING #1</div>
+          <div class="hero-title">Demon Slayer<br>Kimetsu no Yaiba</div>
+          <div class="hero-meta"><span class="hero-score">&#x2605; 9.1</span><span>&#x1F3AC; Season 3</span><span>&#x1F4C5; 2024</span><span>&#x1F3F7;&#xFE0F; Action &middot; Fantasy</span></div>
+          <div class="hero-actions">
+            <button class="btn-primary">&#x25B6;&#xFE0F; Tonton Sekarang</button>
+            <button class="btn-ghost" onclick="event.stopPropagation();showToast('\u2139\uFE0F Info detail!')">&#x2139;&#xFE0F; Info</button>
+          </div>
+        </div>
+      </div>
+      <div class="row-section">
+        <div class="row-header"><h2>&#x1F525; Populer Minggu Ini</h2><a href="#" class="see-all">Lihat Semua &#x2192;</a></div>
+        <div class="cards-scroll" id="anime-trending"></div>
+      </div>
+      <div class="row-section">
+        <div class="row-header"><h2>&#x1F195; Season Ini</h2><a href="#" class="see-all">Lihat Semua &#x2192;</a></div>
+        <div class="cards-scroll" id="anime-season"></div>
+      </div>
+      <div class="genre-section">
+        <h2>&#x1F3AD; Genre</h2>
+        <div class="genre-tags">
+          <div class="genre-tag active" onclick="filterGenre(this,'anime','all')">Semua</div>
+          <div class="genre-tag" onclick="filterGenre(this,'anime',1)">Action</div>
+          <div class="genre-tag" onclick="filterGenre(this,'anime',22)">Romance</div>
+          <div class="genre-tag" onclick="filterGenre(this,'anime',10)">Fantasy</div>
+          <div class="genre-tag" onclick="filterGenre(this,'anime',24)">Sci-Fi</div>
+          <div class="genre-tag" onclick="filterGenre(this,'anime',14)">Horror</div>
+          <div class="genre-tag" onclick="filterGenre(this,'anime',36)">Slice of Life</div>
+          <div class="genre-tag" onclick="filterGenre(this,'anime',30)">Sports</div>
+          <div class="genre-tag" onclick="filterGenre(this,'anime',41)">Isekai</div>
+          <div class="genre-tag" onclick="filterGenre(this,'anime',18)">Mecha</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ DONGHUA ══ -->
+    <div class="section" id="sec-donghua">
+      <div class="hero" onclick="openPlayer('Heaven Official\'s Blessing')">
+        <div class="hero-bg" style="background:linear-gradient(135deg,#001a0d,#00331a 35%,#001a0d 70%,#000d07)">
+          <div style="position:absolute;top:50%;right:10%;transform:translateY(-50%);font-size:9rem;opacity:.18;filter:blur(1px)">&#x1F409;</div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-badge">&#x1F409; DONGHUA #1</div>
+          <div class="hero-title">Heaven Official's<br>Blessing</div>
+          <div class="hero-meta"><span class="hero-score">&#x2605; 9.0</span><span>&#x1F3AC; Season 2</span><span>&#x1F4C5; 2023</span></div>
+          <div class="hero-actions"><button class="btn-primary">&#x25B6;&#xFE0F; Tonton Sekarang</button></div>
+        </div>
+      </div>
+      <div class="row-section">
+        <div class="row-header"><h2>&#x1F409; Donghua Populer</h2><a href="#" class="see-all">Lihat Semua &#x2192;</a></div>
+        <div class="cards-scroll" id="donghua-popular"></div>
+      </div>
+      <div class="row-section">
+        <div class="row-header"><h2>&#x1F4FA; ONA Terbaik</h2><a href="#" class="see-all">Lihat Semua &#x2192;</a></div>
+        <div class="cards-scroll" id="donghua-ona"></div>
+      </div>
+      <div class="genre-section">
+        <h2>&#x1F3AD; Genre</h2>
+        <div class="genre-tags">
+          <div class="genre-tag active" onclick="filterGenre(this,'donghua','all')">Semua</div>
+          <div class="genre-tag" onclick="filterGenre(this,'donghua',1)">Action</div>
+          <div class="genre-tag" onclick="filterGenre(this,'donghua',10)">Fantasy</div>
+          <div class="genre-tag" onclick="filterGenre(this,'donghua',22)">Romance</div>
+          <div class="genre-tag" onclick="showToast('Filter: Xianxia')">Xianxia</div>
+          <div class="genre-tag" onclick="showToast('Filter: Wuxia')">Wuxia</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ DRACIN ══ -->
+    <div class="section" id="sec-dracin">
+      <div class="hero" onclick="openPlayer('Nirvana in Fire')">
+        <div class="hero-bg" style="background:linear-gradient(135deg,#1a0a00,#331400 35%,#1a0a00 70%,#0d0700)">
+          <div style="position:absolute;top:50%;right:10%;transform:translateY(-50%);font-size:9rem;opacity:.18;filter:blur(1px)">&#x1F1E8;&#x1F1F3;</div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-badge">&#x1F1E8;&#x1F1F3; DRAMA CHINA #1</div>
+          <div class="hero-title">Nirvana in Fire<br>&#x70DF;&#x96E8;&#x5FE0;&#x9B42;</div>
+          <div class="hero-meta"><span class="hero-score">&#x2605; 9.2</span><span>&#x1F4FA; iQIYI</span><span>&#x1F4C5; 2015</span></div>
+          <div class="hero-actions"><button class="btn-primary">&#x25B6;&#xFE0F; Tonton Sekarang</button></div>
+        </div>
+      </div>
+      <div class="row-section">
+        <div class="row-header"><h2>&#x1F1E8;&#x1F1F3; Drama China Populer</h2><a href="#" class="see-all">Lihat Semua &#x2192;</a></div>
+        <div class="cards-scroll" id="dracin-popular"></div>
+      </div>
+      <div class="row-section">
+        <div class="row-header"><h2>&#x2B50; Rating Tertinggi</h2><a href="#" class="see-all">Lihat Semua &#x2192;</a></div>
+        <div class="cards-scroll" id="dracin-top"></div>
+      </div>
+      <div class="genre-section">
+        <h2>&#x1F3AD; Genre</h2>
+        <div class="genre-tags">
+          <div class="genre-tag active" onclick="filterGenre(this,'dracin','all')">Semua</div>
+          <div class="genre-tag" onclick="filterGenre(this,'dracin','wuxia')">Wuxia</div>
+          <div class="genre-tag" onclick="filterGenre(this,'dracin','romance')">Romance</div>
+          <div class="genre-tag" onclick="showToast('Filter: Historical')">Historical</div>
+          <div class="genre-tag" onclick="showToast('Filter: Modern')">Modern</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ DRAKOR ══ -->
+    <div class="section" id="sec-drakor">
+      <div class="hero" onclick="openPlayer('Queen of Tears')">
+        <div class="hero-bg" style="background:linear-gradient(135deg,#1a0514,#2d0a1f 35%,#1a0d2e 70%,#0d0521)">
+          <div style="position:absolute;top:50%;right:10%;transform:translateY(-50%);font-size:9rem;opacity:.18;filter:blur(1px)">&#x1F338;</div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-badge">&#x1F338; DRAMA KOREA #1</div>
+          <div class="hero-title">Queen of Tears</div>
+          <div class="hero-meta"><span class="hero-score">&#x2605; 9.0</span><span>&#x1F4FA; tvN</span><span>&#x1F4C5; 2024</span></div>
+          <div class="hero-actions"><button class="btn-primary">&#x25B6;&#xFE0F; Tonton Sekarang</button></div>
+        </div>
+      </div>
+      <div class="row-section">
+        <div class="row-header"><h2>&#x2764;&#xFE0F; Drama Korea Populer</h2><a href="#" class="see-all">Lihat Semua &#x2192;</a></div>
+        <div class="cards-scroll" id="drakor-popular"></div>
+      </div>
+      <div class="row-section">
+        <div class="row-header"><h2>&#x2B50; Rating Tertinggi</h2><a href="#" class="see-all">Lihat Semua &#x2192;</a></div>
+        <div class="cards-scroll" id="drakor-top"></div>
+      </div>
+      <div class="genre-section">
+        <h2>&#x1F3AD; Genre</h2>
+        <div class="genre-tags">
+          <div class="genre-tag active">Semua</div>
+          <div class="genre-tag" onclick="showToast('Filter: Romance')">Romance</div>
+          <div class="genre-tag" onclick="showToast('Filter: Thriller')">Thriller</div>
+          <div class="genre-tag" onclick="showToast('Filter: Fantasy')">Fantasy</div>
+          <div class="genre-tag" onclick="showToast('Filter: Comedy')">Comedy</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MANGA ══ -->
+    <div class="section" id="sec-manga">
+      <div class="hero" onclick="openReader('One Piece')">
+        <div class="hero-bg" style="background:linear-gradient(135deg,#1a0d00,#2e2000 35%,#1a1400 70%,#0d0a00)">
+          <div style="position:absolute;top:50%;right:10%;transform:translateY(-50%);font-size:9rem;opacity:.18;filter:blur(1px)">&#x1F4D6;</div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-badge">&#x1F4D6; MANGA #1</div>
+          <div class="hero-title">One Piece<br>Volume 107</div>
+          <div class="hero-meta"><span class="hero-score">&#x2605; 9.3</span><span>&#x1F4D6; Ch.1100</span></div>
+          <div class="hero-actions"><button class="btn-primary">&#x1F4D6; Baca Sekarang</button></div>
+        </div>
+      </div>
+      <div class="row-section">
+        <div class="row-header"><h2>&#x1F4DA; Manga Trending</h2><a href="#" class="see-all">Lihat Semua &#x2192;</a></div>
+        <div class="cards-scroll" id="manga-top"></div>
+      </div>
+      <div class="row-section">
+        <div class="row-header"><h2>&#x1F525; Action Terbaik</h2><a href="#" class="see-all">Lihat Semua &#x2192;</a></div>
+        <div class="cards-scroll" id="manga-action"></div>
+      </div>
+      <div class="genre-section">
+        <h2>&#x1F3AD; Genre</h2>
+        <div class="genre-tags">
+          <div class="genre-tag active" onclick="filterGenre(this,'manga','all')">Semua</div>
+          <div class="genre-tag" onclick="filterGenre(this,'manga',27)">Shounen</div>
+          <div class="genre-tag" onclick="filterGenre(this,'manga',42)">Seinen</div>
+          <div class="genre-tag" onclick="filterGenre(this,'manga',25)">Shoujo</div>
+          <div class="genre-tag" onclick="filterGenre(this,'manga',1)">Action</div>
+          <div class="genre-tag" onclick="filterGenre(this,'manga',10)">Fantasy</div>
+          <div class="genre-tag" onclick="filterGenre(this,'manga',22)">Romance</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MANHWA ══ -->
+    <div class="section" id="sec-manhwa">
+      <div class="hero" onclick="openReader('Solo Leveling Ragnarok')">
+        <div class="hero-bg" style="background:linear-gradient(135deg,#05051a,#0d0d35 35%,#050514 70%,#02020d)">
+          <div style="position:absolute;top:50%;right:10%;transform:translateY(-50%);font-size:9rem;opacity:.18;filter:blur(1px)">&#x1F451;</div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-badge">&#x1F4DA; MANHWA #1</div>
+          <div class="hero-title">Solo Leveling<br>Ragnarok</div>
+          <div class="hero-meta"><span class="hero-score">&#x2605; 9.2</span><span>&#x1F4D6; Ch.200</span></div>
+          <div class="hero-actions"><button class="btn-primary">&#x1F4D6; Baca Sekarang</button></div>
+        </div>
+      </div>
+      <div class="row-section">
+        <div class="row-header"><h2>&#x26A1; Manhwa Terpopuler</h2><a href="#" class="see-all">Lihat Semua &#x2192;</a></div>
+        <div class="cards-scroll" id="manhwa-top"></div>
+      </div>
+      <div class="row-section">
+        <div class="row-header"><h2>&#x1F525; Action Terbaik</h2><a href="#" class="see-all">Lihat Semua &#x2192;</a></div>
+        <div class="cards-scroll" id="manhwa-action"></div>
+      </div>
+      <div class="genre-section">
+        <h2>&#x1F3AD; Genre</h2>
+        <div class="genre-tags">
+          <div class="genre-tag active" onclick="filterGenre(this,'manhwa','all')">Semua</div>
+          <div class="genre-tag" onclick="filterGenre(this,'manhwa',1)">Hunter</div>
+          <div class="genre-tag" onclick="filterGenre(this,'manhwa',41)">Regression</div>
+          <div class="genre-tag" onclick="filterGenre(this,'manhwa',22)">Romance</div>
+          <div class="genre-tag" onclick="filterGenre(this,'manhwa',10)">Fantasy</div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Player Modal -->
+<div id="playerModal">
+  <div class="player-box">
+    <div class="player-screen">
+      <div class="player-ph">&#x1F3AC;</div>
+      <div class="player-note">Stream tersedia setelah integrasi sumber video</div>
+      <div class="player-controls">
+        <button class="ctrl-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+        <button class="ctrl-btn" id="playPauseBtn" onclick="togglePlay()"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button>
+        <button class="ctrl-btn"><svg viewBox="0 0 24 24" width="20" height="20" fill="white"><path d="M6 18l8.5-6L6 6v12zm2.5-6 5.5 3.92V8.08L8.5 12zM16 6h2v12h-2z"/></svg></button>
+        <div class="progress-bar"><div class="progress-fill" style="width:33%"></div></div>
+        <button class="ctrl-btn"><svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+        <button class="ctrl-btn"><svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button>
+      </div>
+    </div>
+    <div class="player-bottom">
+      <div><div class="player-title-text" id="playerTitle">Judul</div><div class="player-ep-text" id="playerEp">Episode 1</div></div>
+      <button class="btn-ghost sm" onclick="closePlayer()">&#x2715; Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Reader Modal -->
+<div id="readerModal">
+  <div class="reader-nav">
+    <div class="reader-nav-info">
+      <div class="reader-nav-title" id="readerTitle">Judul</div>
+      <div class="reader-nav-ch" id="readerCh">Chapter 1</div>
+    </div>
+    <div class="reader-nav-actions">
+      <button class="btn-ghost sm">&#x25C4; Prev</button>
+      <button class="btn-ghost sm">Next &#x25BA;</button>
+      <button class="btn-ghost sm" onclick="closeReader()">&#x2715; Tutup</button>
+    </div>
+  </div>
+  <div class="reader-content">
+    <div class="reader-page"><div class="reader-page-ph">&#x1F5BC;&#xFE0F;<small>Halaman 1</small></div></div>
+    <div class="reader-page"><div class="reader-page-ph">&#x1F5BC;&#xFE0F;<small>Halaman 2</small></div></div>
+    <div class="reader-page"><div class="reader-page-ph">&#x1F5BC;&#xFE0F;<small>Halaman 3</small></div></div>
+    <div class="reader-page"><div class="reader-page-ph">&#x1F5BC;&#xFE0F;<small>Halaman 4</small></div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    applyTheme(localStorage.getItem('av-theme') || 'dark');
+    switchSection(document.querySelector('.nav-tab[data-section="anime"]'));
+    setTimeout(updatePill, 80);
+  });
+</script>
+</body>
+</html>
